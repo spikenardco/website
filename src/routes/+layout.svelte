@@ -3,8 +3,9 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { fly } from 'svelte/transition';
+	import { onNavigate } from '$app/navigation';
 
-	const site_url = 'https://spikenard.dev';
+  const site_url = 'https://spikenard.dev';
 
 	let { children } = $props();
 	let menu_open = $state(false);
@@ -12,6 +13,17 @@
 	function is_active(path: string): boolean {
 		return page.url.pathname.startsWith(path);
 	}
+
+	onNavigate((navigation) => {
+		if (!document.startViewTransition) return;
+
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
 </script>
 
 <svelte:head>
@@ -21,11 +33,11 @@
 </svelte:head>
 
 <div class="min-h-screen flex flex-col bg-parchment text-umber">
-	<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-clay focus:text-parchment focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium">Skip to content</a>
+	<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-60 focus:bg-clay focus:text-parchment focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium">Skip to content</a>
 
 	<!-- Navigation -->
 	<nav class="bg-parchment/80 backdrop-blur-sm border-b border-neutral-200 sticky top-0 z-50">
-		<div class="max-w-[75rem] mx-auto px-6 h-16 flex items-center justify-between">
+		<div class="max-w-300 mx-auto px-6 h-16 flex items-center justify-between">
 			<a href={resolve('/')} class="flex items-center gap-2 text-umber font-semibold text-lg tracking-tight">
 				<img src="/logo.png" alt="" class="size-8" />
 				Spikenard
@@ -112,7 +124,7 @@
 
 	<!-- Footer -->
 	<footer class="border-t border-neutral-200 bg-neutral-50">
-		<div class="max-w-[75rem] mx-auto px-6 py-12">
+		<div class="max-w-300 mx-auto px-6 py-12">
 			<div class="flex flex-col sm:flex-row justify-between items-start gap-8">
 				<div>
 					<p class="flex items-center gap-2 text-umber font-semibold tracking-tight">
@@ -136,3 +148,41 @@
 		</div>
 	</footer>
 </div>
+
+<style>
+  @keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+  }
+
+  @keyframes fade-out {
+	to {
+		opacity: 0;
+	}
+  }
+
+  @keyframes slide-from-right {
+	from {
+		transform: translateX(30px);
+	}
+  }
+
+  @keyframes slide-to-left {
+	to {
+		transform: translateX(-30px);
+	}
+  }
+
+  :root::view-transition-old(root) {
+	animation:
+		90ms cubic-bezier(0.4, 0, 1, 1) both fade-out,
+		300ms cubic-bezier(0.4, 0, 0.2, 1) both slide-to-left;
+  }
+
+  :root::view-transition-new(root) {
+	animation:
+		210ms cubic-bezier(0, 0, 0.2, 1) 90ms both fade-in,
+		300ms cubic-bezier(0.4, 0, 0.2, 1) both slide-from-right;
+  }
+</style>
