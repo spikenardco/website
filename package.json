@@ -12,17 +12,17 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
 	"devDependencies": {
-		"@iconify-json/lucide": "^1.2.116",
+		"@iconify-json/lucide": "^1.2.120",
 		"@iconify/tailwind4": "^1.2.3",
 		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.69.1",
+		"@sveltejs/kit": "^2.70.1",
 		"@tailwindcss/typography": "^0.5.20",
-		"@tailwindcss/vite": "^4.3.2",
-		"mdsvex": "^0.12.7",
-		"svelte": "^5.56.4",
-		"svelte-check": "^4.7.1",
-		"tailwindcss": "^4.3.2",
+		"@tailwindcss/vite": "^4.3.3",
+		"mdsvex": "^0.12.8",
+		"svelte": "^5.56.8",
+		"svelte-check": "^4.7.4",
+		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3",
-		"vite": "^8.1.3"
+		"vite": "^8.1.5"
 	}
 }
