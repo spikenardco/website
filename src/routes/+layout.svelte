@@ -5,7 +5,7 @@
 	import { fly } from 'svelte/transition';
 	import { onNavigate } from '$app/navigation';
 
-  const site_url = 'https://spikenard.dev';
+	const site_url = 'https://spikenardco.dev';
 
 	let { children } = $props();
 	let menu_open = $state(false);
