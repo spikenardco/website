@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { posts, format_date } from '$lib/posts';
-	import { resolve } from '$app/paths';
+import { posts, format_date } from "$lib/posts";
+import { resolve } from "$app/paths";
 </script>
 
 <svelte:head>

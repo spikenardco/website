@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import { jobs } from '$lib/jobs';
+import { resolve } from "$app/paths";
+import { jobs } from "$lib/jobs";
 </script>
 
 <svelte:head>

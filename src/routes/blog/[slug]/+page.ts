@@ -1,6 +1,6 @@
-import { error } from '@sveltejs/kit';
-import { posts } from '$lib/posts';
-import type { PageLoad } from './$types';
+import { error } from "@sveltejs/kit";
+import { posts } from "$lib/posts";
+import type { PageLoad } from "./$types";
 
 export const load: PageLoad = async ({ params }) => {
 	try {
@@ -10,9 +10,9 @@ export const load: PageLoad = async ({ params }) => {
 			content: post.default,
 			meta: { ...post.metadata, reading_time: posts[index].reading_time },
 			prev: posts[index + 1] ?? null,
-			next: posts[index - 1] ?? null
+			next: posts[index - 1] ?? null,
 		};
 	} catch {
-		error(404, 'Post not found');
+		error(404, "Post not found");
 	}
 };

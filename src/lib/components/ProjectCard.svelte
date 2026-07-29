@@ -1,10 +1,14 @@
 <script lang="ts">
-	import type { Project } from '$lib/projects';
-	import { color_classes } from '$lib/projects';
+import type { Project } from "$lib/projects";
+import { color_classes } from "$lib/projects";
 
-	let { project, linked = false, show_oss = false }: { project: Project; linked?: boolean; show_oss?: boolean } = $props();
+let {
+	project,
+	linked = false,
+	show_oss = false,
+}: { project: Project; linked?: boolean; show_oss?: boolean } = $props();
 
-	const colors = $derived(color_classes[project.color]);
+const colors = $derived(color_classes[project.color]);
 </script>
 
 {#snippet card_content()}

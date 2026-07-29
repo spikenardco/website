@@ -1,29 +1,29 @@
 <script lang="ts">
-	import './layout.css';
-	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
-	import { fly } from 'svelte/transition';
-	import { onNavigate } from '$app/navigation';
+import "./layout.css";
+import { resolve } from "$app/paths";
+import { page } from "$app/state";
+import { fly } from "svelte/transition";
+import { onNavigate } from "$app/navigation";
 
-	const site_url = 'https://spikenardco.dev';
+const site_url = "https://spikenard.dev";
 
-	let { children } = $props();
-	let menu_open = $state(false);
+let { children } = $props();
+let menu_open = $state(false);
 
-	function is_active(path: string): boolean {
-		return page.url.pathname.startsWith(path);
-	}
+function is_active(path: string): boolean {
+	return page.url.pathname.startsWith(path);
+}
 
-	onNavigate((navigation) => {
-		if (!document.startViewTransition) return;
+onNavigate((navigation) => {
+	if (!document.startViewTransition) return;
 
-		return new Promise((resolve) => {
-			document.startViewTransition(async () => {
-				resolve();
-				await navigation.complete;
-			});
+	return new Promise((resolve) => {
+		document.startViewTransition(async () => {
+			resolve();
+			await navigation.complete;
 		});
 	});
+});
 </script>
 
 <svelte:head>

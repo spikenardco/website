@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import { format_date } from '$lib/posts';
-	import type { PageProps } from './$types';
+import { resolve } from "$app/paths";
+import { format_date } from "$lib/posts";
+import type { PageProps } from "./$types";
 
-	let { data }: PageProps = $props();
+let { data }: PageProps = $props();
 </script>
 
 <svelte:head>

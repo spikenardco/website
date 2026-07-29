@@ -1,19 +1,19 @@
 <script lang="ts">
-	let {
-		icon,
-		heading,
-		message,
-		back_icon,
-		back_label,
-		back_href
-	}: {
-		icon: string;
-		heading: string;
-		message: string;
-		back_icon: string;
-		back_label: string;
-		back_href: string;
-	} = $props();
+let {
+	icon,
+	heading,
+	message,
+	back_icon,
+	back_label,
+	back_href,
+}: {
+	icon: string;
+	heading: string;
+	message: string;
+	back_icon: string;
+	back_label: string;
+	back_href: string;
+} = $props();
 </script>
 
 <section class="px-6 pt-24 pb-20 sm:pt-32 sm:pb-28">

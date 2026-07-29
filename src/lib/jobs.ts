@@ -6,14 +6,14 @@ export interface JobMeta {
 	draft?: boolean;
 }
 
-const modules = import.meta.glob<{ metadata: Omit<JobMeta, 'slug'> }>(
-	'/src/jobs/*.md',
-	{ eager: true }
+const modules = import.meta.glob<{ metadata: Omit<JobMeta, "slug"> }>(
+	"/src/jobs/*.md",
+	{ eager: true },
 );
 
 export const jobs: JobMeta[] = Object.entries(modules)
 	.map(([path, module]) => ({
-		slug: path.split('/').pop()!.replace('.md', ''),
-		...module.metadata
+		slug: path.split("/").pop()!.replace(".md", ""),
+		...module.metadata,
 	}))
 	.filter((job) => !job.draft);

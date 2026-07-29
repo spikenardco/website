@@ -1,5 +1,5 @@
-import { error } from '@sveltejs/kit';
-import type { PageLoad } from './$types';
+import { error } from "@sveltejs/kit";
+import type { PageLoad } from "./$types";
 
 export const prerender = false;
 
@@ -8,9 +8,9 @@ export const load: PageLoad = async ({ params }) => {
 		const job = await import(`../../../jobs/${params.slug}.md`);
 		return {
 			content: job.default,
-			meta: job.metadata
+			meta: job.metadata,
 		};
 	} catch {
-		error(404, 'Position not found');
+		error(404, "Position not found");
 	}
 };

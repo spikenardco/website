@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import { projects, group_by_category } from '$lib/projects';
-	import ProjectCard from '$lib/components/ProjectCard.svelte';
+import { projects, group_by_category } from "$lib/projects";
+import ProjectCard from "$lib/components/ProjectCard.svelte";
 
-	const grouped = group_by_category(projects.filter((p) => p.show !== false));
+const grouped = group_by_category(projects.filter((p) => p.show !== false));
 </script>
 
 <svelte:head>
