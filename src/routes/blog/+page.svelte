@@ -31,7 +31,7 @@
 </section>
 
 <section class="px-6 py-12 pb-24">
-	<div class="max-w-[75rem] mx-auto">
+	<div class="max-w-300 mx-auto">
 		<div class="max-w-2xl space-y-12">
 			{#each posts as post (post.slug)}
 				<article>

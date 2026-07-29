@@ -11,7 +11,7 @@
 </svelte:head>
 
 <article class="px-6 pt-24 pb-24 sm:pt-32">
-	<div class="max-w-[75rem] mx-auto">
+	<div class="max-w-300 mx-auto">
 		<div class="max-w-2xl">
 			<a
 				class="inline-flex items-center gap-1 text-sm text-neutral-400 hover:text-umber transition-colors duration-150 mb-8"

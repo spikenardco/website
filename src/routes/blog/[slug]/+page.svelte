@@ -18,7 +18,7 @@
 <div class="reading-bar bg-clay/30"></div>
 
 <article class="px-6 pt-24 pb-24 sm:pt-32">
-	<div class="max-w-[75rem] mx-auto">
+	<div class="max-w-300 mx-auto">
 		<div class="max-w-2xl">
 			<!-- Back link -->
 			<a
