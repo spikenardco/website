@@ -13,7 +13,7 @@ const modules = import.meta.glob<{ metadata: Omit<JobMeta, "slug"> }>(
 
 export const jobs: JobMeta[] = Object.entries(modules)
 	.map(([path, module]) => ({
-		slug: path.split("/").pop()!.replace(".md", ""),
+		slug: path.split("/").pop()?.replace(".md", ""),
 		...module.metadata,
 	}))
 	.filter((job) => !job.draft);

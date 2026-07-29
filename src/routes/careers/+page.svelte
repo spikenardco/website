@@ -1,26 +1,31 @@
 <script lang="ts">
-import { resolve } from "$app/paths";
-import { jobs } from "$lib/jobs";
+	import { resolve } from "$app/paths";
+	import { jobs } from "$lib/jobs";
 </script>
 
 <svelte:head>
 	<title>Careers — Spikenard</title>
 	<meta
-		name="description"
 		content="Join Spikenard. We're looking for people who care about craft, simplicity, and building tools that last."
-	/>
+		name="description"
+	>
 </svelte:head>
 
 <section class="px-6 pt-24 pb-12 sm:pt-32 sm:pb-16">
 	<div class="max-w-300 mx-auto">
 		<div class="max-w-2xl">
-			<p class="text-clay font-medium text-sm tracking-wide uppercase mb-4">Careers</p>
-			<h1 class="text-4xl sm:text-5xl font-bold text-umber leading-tight tracking-tight">
+			<p class="text-clay font-medium text-sm tracking-wide uppercase mb-4">
+				Careers
+			</p>
+			<h1
+				class="text-4xl sm:text-5xl font-bold text-umber leading-tight tracking-tight"
+			>
 				Build with us
 			</h1>
 			<p class="mt-6 text-lg text-neutral-600 max-w-prose leading-relaxed">
-				We're a small team that values craft over speed and clarity over cleverness. If that sounds
-				like your kind of work, take a look at what's open.
+				We're a small team that values craft over speed and clarity over
+				cleverness. If that sounds like your kind of work, take a look at what's
+				open.
 			</p>
 		</div>
 	</div>
@@ -31,8 +36,8 @@ import { jobs } from "$lib/jobs";
 		<div class="max-w-2xl space-y-6">
 			{#each jobs as job (job.slug)}
 				<a
-					href={resolve('/careers/[slug]', { slug: job.slug })}
 					class="group block border border-neutral-200 rounded-lg p-6 hover:border-clay/40 transition-colors duration-150"
+					href={resolve('/careers/[slug]', { slug: job.slug })}
 				>
 					<div class="flex items-start justify-between gap-4">
 						<div>
@@ -65,13 +70,15 @@ import { jobs } from "$lib/jobs";
 		</div>
 
 		<div class="max-w-2xl mt-16 pt-8 border-t border-neutral-200">
-			<h2 class="text-xl font-semibold text-umber tracking-tight">Don't see a fit?</h2>
+			<h2 class="text-xl font-semibold text-umber tracking-tight">
+				Don't see a fit?
+			</h2>
 			<p class="mt-3 text-neutral-500 leading-relaxed">
-				We're always interested in hearing from people who care about building good software. Drop
-				us a line at
+				We're always interested in hearing from people who care about building
+				good software. Drop us a line at
 				<a
-					href="mailto:hello@spikenard.dev"
 					class="text-clay underline decoration-clay/30 hover:decoration-clay"
+					href="mailto:hello@spikenard.dev"
 				>
 					hello@spikenard.dev
 				</a>

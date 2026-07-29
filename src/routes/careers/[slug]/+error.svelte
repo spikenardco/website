@@ -1,7 +1,7 @@
 <script lang="ts">
-import { resolve } from "$app/paths";
-import { page } from "$app/state";
-import ErrorPage from "$lib/components/ErrorPage.svelte";
+	import { resolve } from "$app/paths";
+	import { page } from "$app/state";
+	import ErrorPage from "$lib/components/ErrorPage.svelte";
 </script>
 
 <svelte:head>
@@ -9,10 +9,10 @@ import ErrorPage from "$lib/components/ErrorPage.svelte";
 </svelte:head>
 
 <ErrorPage
-	icon="icon-[lucide--file-x]"
-	heading="Role not found."
-	message="This job posting doesn't exist or may have been filled."
+	back_href={resolve('/careers')}
 	back_icon="icon-[lucide--briefcase]"
 	back_label="All roles"
-	back_href={resolve('/careers')}
+	heading="Role not found."
+	icon="icon-[lucide--file-x]"
+	message="This job posting doesn't exist or may have been filled."
 />

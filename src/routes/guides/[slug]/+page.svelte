@@ -1,24 +1,28 @@
 <script lang="ts">
-import { resolve } from "$app/paths";
-import type { PageProps } from "./$types";
+	import { resolve } from "$app/paths";
+	import type { PageProps } from "./$types";
 
-let { data }: PageProps = $props();
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
 	<title>{data.meta.title} — Spikenard</title>
-	<meta name="description" content={data.meta.description} />
+	<meta content={data.meta.description} name="description">
 </svelte:head>
 
 <article class="px-6 pt-24 pb-24 sm:pt-32">
 	<div class="max-w-[75rem] mx-auto">
 		<div class="max-w-2xl">
-			<a href={resolve('/guides')} class="inline-flex items-center gap-1 text-sm text-neutral-400 hover:text-umber transition-colors duration-150 mb-8">
+			<a
+				class="inline-flex items-center gap-1 text-sm text-neutral-400 hover:text-umber transition-colors duration-150 mb-8"
+				href={resolve('/guides')}
+			>
 				<span class="icon-[lucide--chevron-left] size-4"></span>
 				All guides
 			</a>
 
-			<div class="prose prose-neutral max-w-none
+			<div
+				class="prose prose-neutral max-w-none
 				prose-headings:text-umber prose-headings:font-semibold prose-headings:tracking-tight
 				prose-h1:text-3xl prose-h1:mt-0 prose-h1:mb-6
 				prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-4
@@ -31,7 +35,8 @@ let { data }: PageProps = $props();
 				prose-li:text-neutral-600
 				prose-ul:my-4 prose-li:my-1
 				prose-table:text-sm prose-th:text-umber prose-th:font-semibold prose-td:text-neutral-600
-				prose-hr:border-neutral-200">
+				prose-hr:border-neutral-200"
+			>
 				{#if data.content}
 					{@const Content = data.content}
 					<Content />

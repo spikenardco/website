@@ -1,18 +1,18 @@
 <script lang="ts">
-import { resolve } from "$app/paths";
-import { format_date } from "$lib/posts";
-import type { PageProps } from "./$types";
+	import { resolve } from "$app/paths";
+	import { format_date } from "$lib/posts";
+	import type { PageProps } from "./$types";
 
-let { data }: PageProps = $props();
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
 	<title>{data.meta.title} | Spikenard</title>
-	<meta name="description" content={data.meta.excerpt} />
-	<meta property="og:type" content="article" />
-	<meta property="og:title" content={data.meta.title} />
-	<meta property="og:description" content={data.meta.excerpt} />
-	<meta property="article:published_time" content={data.meta.date} />
+	<meta content={data.meta.excerpt} name="description">
+	<meta content="article" property="og:type">
+	<meta content={data.meta.title} property="og:title">
+	<meta content={data.meta.excerpt} property="og:description">
+	<meta content={data.meta.date} property="article:published_time">
 </svelte:head>
 
 <div class="reading-bar bg-clay/30"></div>
@@ -21,7 +21,10 @@ let { data }: PageProps = $props();
 	<div class="max-w-[75rem] mx-auto">
 		<div class="max-w-2xl">
 			<!-- Back link -->
-			<a href={resolve('/blog')} class="inline-flex items-center gap-1 text-sm text-neutral-400 hover:text-umber transition-colors duration-150 mb-8">
+			<a
+				class="inline-flex items-center gap-1 text-sm text-neutral-400 hover:text-umber transition-colors duration-150 mb-8"
+				href={resolve('/blog')}
+			>
 				<span class="icon-[lucide--chevron-left] size-4"></span>
 				All posts
 			</a>
@@ -33,7 +36,9 @@ let { data }: PageProps = $props();
 				<span>{data.meta.reading_time}</span>
 			</div>
 
-			<h1 class="text-3xl sm:text-4xl font-bold text-umber leading-tight tracking-tight">
+			<h1
+				class="text-3xl sm:text-4xl font-bold text-umber leading-tight tracking-tight"
+			>
 				{data.meta.title}
 			</h1>
 
@@ -42,7 +47,8 @@ let { data }: PageProps = $props();
 			</p>
 
 			<!-- Content -->
-			<div class="mt-12 prose prose-neutral max-w-none
+			<div
+				class="mt-12 prose prose-neutral max-w-none
 				prose-headings:text-umber prose-headings:font-semibold prose-headings:tracking-tight
 				prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-4
 				prose-p:text-neutral-600 prose-p:leading-relaxed
@@ -51,7 +57,8 @@ let { data }: PageProps = $props();
 				prose-code:text-sm prose-code:before:content-none prose-code:after:content-none
 				prose-pre:bg-neutral-900 prose-pre:text-neutral-100 prose-pre:rounded-lg prose-pre:text-sm
 				prose-li:text-neutral-600
-				prose-ul:my-4 prose-li:my-1">
+				prose-ul:my-4 prose-li:my-1"
+			>
 				{#if data.content}
 					{@const Content = data.content}
 					<Content />
@@ -59,25 +66,43 @@ let { data }: PageProps = $props();
 			</div>
 
 			<!-- Footer -->
-			<div class="mt-16 pt-8 border-t border-neutral-200 flex items-start justify-between gap-6">
+			<div
+				class="mt-16 pt-8 border-t border-neutral-200 flex items-start justify-between gap-6"
+			>
 				{#if data.prev}
-					<a href={resolve('/blog/[slug]', { slug: data.prev.slug })} class="group flex flex-col gap-1 min-w-0">
-						<span class="inline-flex items-center gap-1 text-xs text-neutral-400">
+					<a
+						class="group flex flex-col gap-1 min-w-0"
+						href={resolve('/blog/[slug]', { slug: data.prev.slug })}
+					>
+						<span
+							class="inline-flex items-center gap-1 text-xs text-neutral-400"
+						>
 							<span class="icon-[lucide--chevron-left] size-3"></span>
 							Previous
 						</span>
-						<span class="text-sm font-medium text-neutral-600 group-hover:text-clay transition-colors duration-150 line-clamp-2">{data.prev.title}</span>
+						<span
+							class="text-sm font-medium text-neutral-600 group-hover:text-clay transition-colors duration-150 line-clamp-2"
+							>{data.prev.title}</span
+						>
 					</a>
 				{:else}
 					<div></div>
 				{/if}
 				{#if data.next}
-					<a href={resolve('/blog/[slug]', { slug: data.next.slug })} class="group flex flex-col items-end gap-1 min-w-0 text-right">
-						<span class="inline-flex items-center gap-1 text-xs text-neutral-400">
+					<a
+						class="group flex flex-col items-end gap-1 min-w-0 text-right"
+						href={resolve('/blog/[slug]', { slug: data.next.slug })}
+					>
+						<span
+							class="inline-flex items-center gap-1 text-xs text-neutral-400"
+						>
 							Next
 							<span class="icon-[lucide--chevron-right] size-3"></span>
 						</span>
-						<span class="text-sm font-medium text-neutral-600 group-hover:text-clay transition-colors duration-150 line-clamp-2">{data.next.title}</span>
+						<span
+							class="text-sm font-medium text-neutral-600 group-hover:text-clay transition-colors duration-150 line-clamp-2"
+							>{data.next.title}</span
+						>
 					</a>
 				{:else}
 					<div></div>

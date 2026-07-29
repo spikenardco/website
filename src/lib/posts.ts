@@ -15,7 +15,7 @@ export interface PostMeta extends RawPostMeta {
 function calculate_reading_time(content: string): string {
 	const text = content
 		.replace(/---[\s\S]*?---/, "")
-		.replace(/[#*`\[\]()>~_|]/g, "")
+		.replace(/[#*`[\]()>~_|]/g, "")
 		.trim();
 	const words = text.split(/\s+/).length;
 	const minutes = Math.max(1, Math.round(words / 230));
@@ -34,7 +34,7 @@ const raw_files = import.meta.glob<string>("/src/posts/*.md", {
 
 export const posts: PostMeta[] = Object.entries(modules)
 	.map(([path, module]) => ({
-		slug: path.split("/").pop()!.replace(".md", ""),
+		slug: path.split("/").pop()?.replace(".md", ""),
 		...module.metadata,
 		reading_time: calculate_reading_time(raw_files[path] ?? ""),
 	}))

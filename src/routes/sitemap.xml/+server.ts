@@ -1,7 +1,7 @@
 import { text } from "@sveltejs/kit";
-import { posts } from "$lib/posts";
-import { jobs } from "$lib/jobs";
 import { guides } from "$lib/guides";
+import { jobs } from "$lib/jobs";
+import { posts } from "$lib/posts";
 
 export const prerender = true;
 

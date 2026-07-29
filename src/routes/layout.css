@@ -1,170 +1,197 @@
-@import 'tailwindcss';
-@plugin '@tailwindcss/typography';
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
 @plugin "@iconify/tailwind4";
 
 /* Self-hosted DM Sans variable font */
 @font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	font-family: "DM Sans";
+	font-style: normal;
+	font-weight: 100 1000;
+	font-display: swap;
+	src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url('/fonts/dm-sans-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	font-family: "DM Sans";
+	font-style: normal;
+	font-weight: 100 1000;
+	font-display: swap;
+	src: url("/fonts/dm-sans-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'DM Sans';
-  font-style: italic;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url('/fonts/dm-sans-italic-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	font-family: "DM Sans";
+	font-style: italic;
+	font-weight: 100 1000;
+	font-display: swap;
+	src: url("/fonts/dm-sans-italic-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'DM Sans';
-  font-style: italic;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url('/fonts/dm-sans-italic-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	font-family: "DM Sans";
+	font-style: italic;
+	font-weight: 100 1000;
+	font-display: swap;
+	src: url("/fonts/dm-sans-italic-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @theme {
-  /* Brand Colors */
-  --color-clay: #B08968;
-  --color-clay-dark: #8B6E4E;
-  --color-umber: #3E2C20;
-  --color-sand: #DDB892;
-  --color-linen: #F5EDE4;
-  --color-parchment: #FDFAF6;
-  --color-rust: #C07040;
-  --color-sage: #7D8B75;
-  --color-stone-blue: #6B7B8D;
-  --color-ember: #B85C38;
+	/* Brand Colors */
+	--color-clay: #b08968;
+	--color-clay-dark: #8b6e4e;
+	--color-umber: #3e2c20;
+	--color-sand: #ddb892;
+	--color-linen: #f5ede4;
+	--color-parchment: #fdfaf6;
+	--color-rust: #c07040;
+	--color-sage: #7d8b75;
+	--color-stone-blue: #6b7b8d;
+	--color-ember: #b85c38;
 
-  /* Warm Neutrals */
-  --color-neutral-50: #F9F6F2;
-  --color-neutral-100: #F0ECE6;
-  --color-neutral-200: #E0D8CE;
-  --color-neutral-300: #CCC4B8;
-  --color-neutral-400: #AEA498;
-  --color-neutral-500: #968A7E;
-  --color-neutral-600: #7A6E62;
-  --color-neutral-700: #5E5245;
-  --color-neutral-800: #4A3F35;
-  --color-neutral-900: #2A231C;
-  --color-neutral-950: #1C1612;
+	/* Warm Neutrals */
+	--color-neutral-50: #f9f6f2;
+	--color-neutral-100: #f0ece6;
+	--color-neutral-200: #e0d8ce;
+	--color-neutral-300: #ccc4b8;
+	--color-neutral-400: #aea498;
+	--color-neutral-500: #968a7e;
+	--color-neutral-600: #7a6e62;
+	--color-neutral-700: #5e5245;
+	--color-neutral-800: #4a3f35;
+	--color-neutral-900: #2a231c;
+	--color-neutral-950: #1c1612;
 
-  /* Typography */
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+	/* Typography */
+	--font-sans: "DM Sans", system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", "Fira Code", monospace;
 
-  /* Shadows (warm-tinted) */
-  --shadow-sm: 0 1px 2px rgba(62, 44, 32, 0.05);
-  --shadow-md: 0 4px 12px rgba(62, 44, 32, 0.08);
-  --shadow-lg: 0 12px 32px rgba(62, 44, 32, 0.12);
+	/* Shadows (warm-tinted) */
+	--shadow-sm: 0 1px 2px rgba(62, 44, 32, 0.05);
+	--shadow-md: 0 4px 12px rgba(62, 44, 32, 0.08);
+	--shadow-lg: 0 12px 32px rgba(62, 44, 32, 0.12);
 
-  /* Border Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+	/* Border Radius */
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.75rem;
 }
 
 /* Base styles */
 html {
-  background-color: #FDFAF6;
-  color: #3E2C20;
-  font-family: 'DM Sans', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
-  overflow-x: hidden;
+	background-color: #fdfaf6;
+	color: #3e2c20;
+	font-family: "DM Sans", system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	scroll-behavior: smooth;
+	overflow-x: hidden;
 }
 
 /* Prism syntax highlighting (dark) */
 .token.comment,
 .token.prolog,
 .token.doctype,
-.token.cdata { color: #6b7280; font-style: italic; }
-.token.punctuation { color: #d1d5db; }
+.token.cdata {
+	font-style: italic;
+	color: #6b7280;
+}
+.token.punctuation {
+	color: #d1d5db;
+}
 .token.property,
 .token.tag,
 .token.boolean,
 .token.number,
 .token.constant,
-.token.symbol { color: #f59e0b; }
+.token.symbol {
+	color: #f59e0b;
+}
 .token.selector,
 .token.attr-name,
 .token.string,
 .token.char,
-.token.builtin { color: #a3e635; }
+.token.builtin {
+	color: #a3e635;
+}
 .token.operator,
 .token.entity,
 .token.url,
-.language-css .token.string { color: #67e8f9; }
+.language-css .token.string {
+	color: #67e8f9;
+}
 .token.atrule,
 .token.attr-value,
-.token.keyword { color: #c084fc; }
+.token.keyword {
+	color: #c084fc;
+}
 .token.function,
-.token.class-name { color: #60a5fa; }
+.token.class-name {
+	color: #60a5fa;
+}
 .token.regex,
 .token.important,
-.token.variable { color: #fb923c; }
+.token.variable {
+	color: #fb923c;
+}
 
 /* Prose code styling: inline code chips only, no nested surface in fenced blocks */
 .prose :not(pre) > code {
-  background-color: var(--color-neutral-100);
-  color: var(--color-neutral-700);
-  border-radius: var(--radius-sm);
-  padding: 0.125rem 0.375rem;
+	padding: 0.125rem 0.375rem;
+	color: var(--color-neutral-700);
+	background-color: var(--color-neutral-100);
+	border-radius: var(--radius-sm);
 }
 
 .prose pre code {
-  background-color: transparent !important;
-  color: inherit !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
+	padding: 0;
+	color: inherit;
+	background-color: transparent;
+	border-radius: 0;
 }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms;
+		animation-iteration-count: 1;
+		transition-duration: 0.01ms;
+		scroll-behavior: auto;
+	}
 }
 
 /* Reading progress bar */
 @keyframes fill-progress {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
 }
 
 .reading-bar {
-  position: fixed;
-  top: 4rem;
-  left: 0;
-  width: 100%;
-  height: 0.125rem;
-  background: var(--color-clay);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  z-index: 50;
+	position: fixed;
+	top: 4rem;
+	left: 0;
+	z-index: 50;
+	width: 100%;
+	height: 0.125rem;
+	background: var(--color-clay);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
 }
 
 @supports (animation-timeline: scroll()) {
-  .reading-bar {
-    animation: fill-progress linear both;
-    animation-timeline: scroll(root block);
-  }
+	.reading-bar {
+		animation: fill-progress linear both;
+		animation-timeline: scroll(root block);
+	}
 }
