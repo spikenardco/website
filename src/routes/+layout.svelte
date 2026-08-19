@@ -15,6 +15,7 @@
 	}
 
 	onNavigate((navigation) => {
+		if (navigation.shallow) return;
 		if (!document.startViewTransition) return;
 
 		return new Promise((resolve) => {
@@ -28,7 +29,9 @@
 
 <svelte:head>
 	<link href="{site_url}{page.url.pathname}" rel="canonical">
+
 	<meta content="{site_url}{page.url.pathname}" property="og:url">
+
 	<title>Spikenard</title>
 </svelte:head>
 
@@ -56,19 +59,21 @@
 					<a
 						aria-current={is_active('/projects') ? 'page' : undefined}
 						class="{is_active('/projects') ? 'text-clay' : 'text-neutral-600 hover:text-umber'} transition-colors duration-150"
-						href={resolve('/projects')}
+						href={resolve('projects')}
 						>Projects</a
 					>
+
 					<a
 						aria-current={is_active('/blog') ? 'page' : undefined}
 						class="{is_active('/blog') ? 'text-clay' : 'text-neutral-600 hover:text-umber'} transition-colors duration-150"
-						href={resolve('/blog')}
+						href={resolve('blog')}
 						>Blog</a
 					>
+
 					<a
 						aria-current={is_active('/open-source') ? 'page' : undefined}
 						class="{is_active('/open-source') ? 'text-clay' : 'text-neutral-600 hover:text-umber'} transition-colors duration-150"
-						href={resolve('/open-source')}
+						href={resolve('open-source')}
 						>Open Source</a
 					>
 				</div>
@@ -94,15 +99,15 @@
 			<button
 				aria-label="Close menu"
 				class="fixed inset-0 z-[-1]"
-				onclick={() => (menu_open = false)}
+				onclick={() => menu_open = false}
 				type="button"
 			></button>
 			<nav aria-label="Mobile navigation" class="flex flex-col gap-1 items-end">
 				<a
 					aria-current={is_active('/projects') ? 'page' : undefined}
 					class="flex items-center gap-2 rounded-full px-4 py-2 bg-parchment border border-neutral-200 shadow-md text-sm font-medium transition-colors duration-150 {is_active('/projects') ? 'text-clay' : 'text-neutral-600 hover:text-umber'}"
-					href={resolve('/projects')}
-					onclick={() => (menu_open = false)}
+					href={resolve('projects')}
+					onclick={() => menu_open = false}
 					in:fly={{ y: 16, duration: 250, delay: 100 }}
 					out:fly={{ y: 16, duration: 150 }}
 				>
@@ -112,8 +117,8 @@
 				<a
 					aria-current={is_active('/blog') ? 'page' : undefined}
 					class="flex items-center gap-2 rounded-full px-4 py-2 bg-parchment border border-neutral-200 shadow-md text-sm font-medium transition-colors duration-150 {is_active('/blog') ? 'text-clay' : 'text-neutral-600 hover:text-umber'}"
-					href={resolve('/blog')}
-					onclick={() => (menu_open = false)}
+					href={resolve('blog')}
+					onclick={() => menu_open = false}
 					in:fly={{ y: 16, duration: 250, delay: 50 }}
 					out:fly={{ y: 16, duration: 150 }}
 				>
@@ -123,8 +128,8 @@
 				<a
 					aria-current={is_active('/open-source') ? 'page' : undefined}
 					class="flex items-center gap-2 rounded-full px-4 py-2 bg-parchment border border-neutral-200 shadow-md text-sm font-medium transition-colors duration-150 {is_active('/open-source') ? 'text-clay' : 'text-neutral-600 hover:text-umber'}"
-					href={resolve('/open-source')}
-					onclick={() => (menu_open = false)}
+					href={resolve('open-source')}
+					onclick={() => menu_open = false}
 					in:fly={{ y: 16, duration: 250 }}
 					out:fly={{ y: 16, duration: 150 }}
 				>
@@ -138,7 +143,7 @@
 		<button
 			aria-label="Toggle navigation"
 			class="size-12 rounded-full bg-clay-dark border border-neutral-200 shadow-lg flex items-center justify-center text-parchment hover:text-sand transition-all duration-200 {menu_open ? 'rotate-45' : 'rotate-0'}"
-			onclick={() => (menu_open = !menu_open)}
+			onclick={() => menu_open = !menu_open}
 			type="button"
 		>
 			<span class="icon-[lucide--plus] size-5"></span>
@@ -166,29 +171,34 @@
 				<div class="flex flex-wrap gap-x-8 gap-y-2 text-sm text-neutral-500">
 					<a
 						class="hover:text-umber transition-colors duration-150"
-						href={resolve('/projects')}
+						href={resolve('projects')}
 						>Projects</a
 					>
+
 					<a
 						class="hover:text-umber transition-colors duration-150"
-						href={resolve('/blog')}
+						href={resolve('blog')}
 						>Blog</a
 					>
+
 					<a
 						class="hover:text-umber transition-colors duration-150"
-						href={resolve('/open-source')}
+						href={resolve('open-source')}
 						>Open Source</a
 					>
+
 					<a
 						class="hover:text-umber transition-colors duration-150"
-						href={resolve('/guides')}
+						href={resolve('guides')}
 						>Guides</a
 					>
+
 					<a
 						class="hover:text-umber transition-colors duration-150"
-						href={resolve('/careers')}
+						href={resolve('careers')}
 						>Careers</a
 					>
+
 					<a
 						class="hover:text-umber transition-colors duration-150"
 						href="https://github.com/spikenardco"
@@ -201,9 +211,7 @@
 			<div
 				class="mt-8 pt-8 border-t border-neutral-200 text-sm text-neutral-400"
 			>
-				<p>
-					&copy; {new Date().getFullYear()} Spikenard. Crafted, not assembled.
-				</p>
+				<p>© {new Date().getFullYear()} Spikenard. Crafted, not assembled.</p>
 			</div>
 		</div>
 	</footer>
