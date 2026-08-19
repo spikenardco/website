@@ -17,16 +17,20 @@
 		"@biomejs/biome": "^2.5.6",
 		"@iconify-json/lucide": "^1.2.120",
 		"@iconify/tailwind4": "^1.2.3",
-		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.70.1",
+		"@sveltejs/adapter-static": "next",
+		"@sveltejs/kit": "next",
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.3",
 		"mdsvex": "^0.12.8",
 		"shiki": "^4.3.1",
 		"svelte": "^5.56.8",
-		"svelte-check": "^4.7.4",
+		"svelte-check": "^4.7.5",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3",
 		"vite": "^8.1.5"
+	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
 	}
 }
