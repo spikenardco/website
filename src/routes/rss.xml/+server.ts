@@ -1,5 +1,4 @@
-import { text } from "@sveltejs/kit";
-import { posts } from "$lib/posts";
+import { posts } from "#lib/posts.js";
 
 export const prerender = true;
 
@@ -29,5 +28,5 @@ ${posts
   </channel>
 </rss>`;
 
-	return text(xml, { headers: { "Content-Type": "application/rss+xml" } });
+	return new Response(xml, { headers: { "Content-Type": "application/rss+xml" } });
 }

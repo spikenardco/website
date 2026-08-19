@@ -1,7 +1,6 @@
-import { text } from "@sveltejs/kit";
-import { guides } from "$lib/guides";
-import { jobs } from "$lib/jobs";
-import { posts } from "$lib/posts";
+import { guides } from "#lib/guides.js";
+import { jobs } from "#lib/jobs.js";
+import { posts } from "#lib/posts.js";
 
 export const prerender = true;
 
@@ -48,5 +47,5 @@ ${pages
 	.join("\n")}
 </urlset>`;
 
-	return text(xml, { headers: { "Content-Type": "application/xml" } });
+	return new Response(xml, { headers: { "Content-Type": "application/xml" } });
 }
