@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
-	import { projects } from "$lib/projects";
+	import { projects } from "#lib/projects.js";
 
 	const oss_projects = projects.filter(
 		(p) => p.opensource && p.featured && p.show !== false,
@@ -26,6 +26,7 @@
 			>
 				Open by default
 			</h1>
+
 			<p class="mt-6 text-lg text-neutral-600 max-w-prose leading-relaxed">
 				We build in public. Our code, our process, our mistakes — all out in the
 				open. Here's why, and how you can be part of it.
@@ -77,7 +78,7 @@
 			</div>
 			<a
 				class="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-umber transition-colors duration-150"
-				href={resolve('/projects')}
+				href={resolve('projects')}
 			>
 				View all
 				<span class="icon-[lucide--chevron-right] size-4"></span>
@@ -138,7 +139,7 @@
 							Browse our
 							<a
 								class="text-clay underline decoration-clay/30 hover:decoration-clay"
-								href={resolve('/projects')}
+								href={resolve('projects')}
 								>projects page</a
 							>
 							or our

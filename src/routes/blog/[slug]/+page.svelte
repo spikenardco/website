@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
-	import { format_date } from "$lib/posts";
+	import { format_date } from "#lib/posts.js";
 	import type { PageProps } from "./$types";
 
 	let { data }: PageProps = $props();
@@ -11,7 +11,9 @@
 	<meta content={data.meta.excerpt} name="description">
 	<meta content="article" property="og:type">
 	<meta content={data.meta.title} property="og:title">
+
 	<meta content={data.meta.excerpt} property="og:description">
+
 	<meta content={data.meta.date} property="article:published_time">
 </svelte:head>
 
@@ -23,7 +25,7 @@
 			<!-- Back link -->
 			<a
 				class="inline-flex items-center gap-1 text-sm text-neutral-400 hover:text-umber transition-colors duration-150 mb-8"
-				href={resolve('/blog')}
+				href={resolve('blog')}
 			>
 				<span class="icon-[lucide--chevron-left] size-4"></span>
 				All posts

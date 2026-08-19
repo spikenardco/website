@@ -43,7 +43,7 @@ Coding conventions for all Svelte 5 and SvelteKit code.
 | Component files | kebab-case (default) or PascalCase | `user-card.svelte`, `UserCard.svelte` |
 | Route files | SvelteKit convention | `+page.svelte`, `+layout.svelte`, `+server.js` |
 | Module/utility files | kebab-case | `api-client.js`, `format-date.js` |
-| Directories | kebab-case | `$lib/components`, `$lib/utils` |
+| Directories | kebab-case | `../lib/components`, `#lib/utils` |
 | Variables & functions | snake_case | `user_data`, `fetch_users()` |
 | Library exports (public API) | camelCase | `export function getUser()` |
 | Booleans | snake_case with `is_`/`has_`/`should_` | `is_loading`, `has_error` |
@@ -94,8 +94,8 @@ Within `<script>`, organize in this order:
 <script>
 	import { goto } from "$app/navigation"
 	import { toast } from "svelte-sonner"
-	import { Button } from "$lib/components"
-	import { update_user } from "$lib/api/users"
+	import { Button } from "../lib/components"
+	import { update_user } from "../lib/api/users"
 
 	let { user, on_save } = $props()
 
@@ -139,7 +139,7 @@ Within `<script>`, group imports in this order:
 
 1. Svelte and SvelteKit (`svelte`, `svelte/*`, `$app/*`)
 2. Third-party packages
-3. Internal `$lib` imports
+3. Internal `../lib` imports
 4. Relative imports
 
 ```svelte
@@ -150,8 +150,8 @@ Within `<script>`, group imports in this order:
 
 	import { toast } from "svelte-sonner"
 
-	import { Button, Modal } from "$lib/components"
-	import { get_users } from "$lib/api/users"
+	import { Button, Modal } from "../lib/components"
+	import { get_users } from "../lib/api/users"
 
 	import UserCard from "./user-card.svelte"
 </script>
@@ -159,12 +159,12 @@ Within `<script>`, group imports in this order:
 
 ### Path Aliases
 
-Use `$lib` for shared imports. Never use deep relative paths:
+Use `../lib` for shared imports. Never use deep relative paths:
 
 ```js
 // Good
-import { db } from "$lib/server/db"
-import { Button } from "$lib/components"
+import { db } from "../lib/server/db"
+import { Button } from "../lib/components"
 
 // Bad
 import { db } from "../../../server/db"
@@ -172,7 +172,7 @@ import { db } from "../../../server/db"
 
 ### Component Colocation
 
-**Colocate components in the route that uses them.** Only move a component to `$lib/components` when it's reused across multiple routes.
+**Colocate components in the route that uses them.** Only move a component to `../lib/components` when it's reused across multiple routes.
 
 ```
 src/
@@ -200,8 +200,8 @@ src/
 **Rules:**
 - A component used in one route lives next to that route's `+page.svelte`.
 - A component used in 2-3 sibling routes can live in their shared parent route directory.
-- A component used across unrelated routes belongs in `$lib/components`.
-- Don't preemptively move things to `$lib`. Start colocated, promote to shared only when reuse demands it.
+- A component used across unrelated routes belongs in `../lib/components`.
+- Don't preemptively move things to `../lib`. Start colocated, promote to shared only when reuse demands it.
 
 ---
 
@@ -395,7 +395,7 @@ export async function load({ params, locals }) {
 
 ## Best Practices
 
-- **Keep components small.** If a component exceeds ~150 lines, split it into smaller components. Colocate the extracted components in the same route directory — don't move them to `$lib` unless they're reused elsewhere.
+- **Keep components small.** If a component exceeds ~150 lines, split it into smaller components. Colocate the extracted components in the same route directory — don't move them to `#lib` unless they're reused elsewhere.
 
 - **Transitions and animations** — use Svelte's built-in `transition:` and `animate:` directives before reaching for external libraries:
   ```svelte

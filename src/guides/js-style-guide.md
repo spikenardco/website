@@ -128,8 +128,7 @@ Group imports in this order, separated by blank lines:
 
 1. Node.js built-ins (prefixed with `node:`)
 2. Third-party packages
-3. Internal/project modules (aliases like `$lib`, `@/`, etc.)
-4. Relative imports
+3. Relative imports
 
 ```js
 import fs from "node:fs"
@@ -138,8 +137,8 @@ import path from "node:path"
 import { Hono } from "hono"
 import { cors } from "hono/cors"
 
-import { db } from "$lib/server/db"
-import { validate_token } from "$lib/server/auth"
+import { db } from "#lib/server/db"
+import { validate_token } from "#lib/server/auth"
 
 import { format_date } from "./utils.js"
 import config from "./config.js"
@@ -156,7 +155,7 @@ Organize files in this order:
 
 ```js
 // 1. Imports
-import { db } from "$lib/server/db"
+import { db } from "#lib/server/db"
 
 // 2. Constants
 const MAX_PAGE_SIZE = 100

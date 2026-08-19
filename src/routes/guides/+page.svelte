@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
-	import { guides } from "$lib/guides";
+	import { guides } from "#lib/guides.js";
 </script>
 
 <svelte:head>

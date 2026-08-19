@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { posts } from "$lib/posts";
+import { posts } from "#lib/posts.js";
 import type { PageLoad } from "./$types";
 
 export const load: PageLoad = async ({ params }) => {

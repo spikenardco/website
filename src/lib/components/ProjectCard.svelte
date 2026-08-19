@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Project } from "$lib/projects";
-	import { color_classes } from "$lib/projects";
+	import type { Project } from "#lib/projects.js";
+	import { color_classes } from "#lib/projects.js";
 
 	let {
 		project,

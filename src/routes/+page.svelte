@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
-	import ProjectCard from "$lib/components/ProjectCard.svelte";
-	import { projects } from "$lib/projects";
+	import ProjectCard from "#lib/components/ProjectCard.svelte";
+	import { projects } from "#lib/projects.js";
 	import TopographicLines from "./TopographicLines.svelte";
 
 	const featured = projects.filter((p) => p.featured && p.show !== false);
@@ -29,6 +29,7 @@
 			>
 				Built with intention.
 			</h1>
+
 			<p class="mt-3 text-neutral-400 text-sm tracking-wide">
 				spikenard (νάρδος) —
 				<span class="italic">costly oil poured out in worship</span>
@@ -73,7 +74,7 @@
 			</div>
 			<a
 				class="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-umber transition-colors duration-150"
-				href={resolve('/projects')}
+				href={resolve('projects')}
 			>
 				View all
 				<span class="icon-[lucide--chevron-right] size-4"></span>
@@ -87,7 +88,7 @@
 		<div class="mt-8 sm:hidden">
 			<a
 				class="inline-flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-umber transition-colors duration-150"
-				href={resolve('/projects')}
+				href={resolve('projects')}
 			>
 				View all projects
 				<span class="icon-[lucide--chevron-right] size-4"></span>

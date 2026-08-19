@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ProjectCard from "$lib/components/ProjectCard.svelte";
-	import { group_by_category, projects } from "$lib/projects";
+	import ProjectCard from "#lib/components/ProjectCard.svelte";
+	import { group_by_category, projects } from "#lib/projects.js";
 
 	const grouped = group_by_category(projects.filter((p) => p.show !== false));
 </script>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
-	import ErrorPage from "$lib/components/ErrorPage.svelte";
+	import ErrorPage from "#lib/components/ErrorPage.svelte";
 
 	const is_404 = $derived(page.status === 404);
 	const icon = $derived(
