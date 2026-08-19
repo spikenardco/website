@@ -74,7 +74,7 @@
 			</div>
 			<a
 				class="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-umber transition-colors duration-150"
-				href={resolve('projects')}
+				href={resolve('/projects')}
 			>
 				View all
 				<span class="icon-[lucide--chevron-right] size-4"></span>
@@ -88,7 +88,7 @@
 		<div class="mt-8 sm:hidden">
 			<a
 				class="inline-flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-umber transition-colors duration-150"
-				href={resolve('projects')}
+				href={resolve('/projects')}
 			>
 				View all projects
 				<span class="icon-[lucide--chevron-right] size-4"></span>

@@ -25,7 +25,7 @@
 			<!-- Back link -->
 			<a
 				class="inline-flex items-center gap-1 text-sm text-neutral-400 hover:text-umber transition-colors duration-150 mb-8"
-				href={resolve('blog')}
+				href={resolve('/blog')}
 			>
 				<span class="icon-[lucide--chevron-left] size-4"></span>
 				All posts

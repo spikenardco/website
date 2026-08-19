@@ -78,7 +78,7 @@
 			</div>
 			<a
 				class="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-umber transition-colors duration-150"
-				href={resolve('projects')}
+				href={resolve('/projects')}
 			>
 				View all
 				<span class="icon-[lucide--chevron-right] size-4"></span>
@@ -139,7 +139,7 @@
 							Browse our
 							<a
 								class="text-clay underline decoration-clay/30 hover:decoration-clay"
-								href={resolve('projects')}
+								href={resolve('/projects')}
 								>projects page</a
 							>
 							or our

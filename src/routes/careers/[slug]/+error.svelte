@@ -9,7 +9,7 @@
 </svelte:head>
 
 <ErrorPage
-	back_href={resolve('careers')}
+	back_href={resolve('/careers')}
 	back_icon="icon-[lucide--briefcase]"
 	back_label="All roles"
 	heading="Role not found."
