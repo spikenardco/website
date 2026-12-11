@@ -30,6 +30,19 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		title: "Ziph",
+		description:
+			"WhatsApp and SMS messaging infrastructure. Connect numbers, send messages through a REST API, and receive incoming WhatsApp messages through signed webhooks.",
+		tags: ["Go", "PostgreSQL", "WhatsApp", "SMS"],
+		category: "Products",
+		type: "Platform",
+		link: "https://ziph.dev",
+		icon: "icon-[lucide--message-square]",
+		color: "ember",
+		featured: true,
+		opensource: false,
+	},
+	{
 		title: "Buzzline",
 		description:
 			"An SMS gateway and messaging API built for Sierra Leone. Carrier routing, delivery tracking, prepaid billing, and developer-friendly REST API. Built with Go and PostgreSQL.",
@@ -49,7 +62,7 @@ export const projects: Project[] = [
 		tags: ["SvelteKit", "Drizzle", "PostgreSQL", "SaaS"],
 		category: "Products",
 		type: "Platform",
-		link: "https://scrybe.arcadiasl.org",
+		link: "https://scrybesl.com",
 		icon: "icon-[lucide--book-open]",
 		color: "sage",
 		featured: true,
@@ -84,13 +97,13 @@ export const projects: Project[] = [
 	{
 		title: "Avodah",
 		description:
-			"Multi-tenant payroll and HR platform for Sierra Leone. Handles NASSIT and PAYE compliance, generates payslips and offer letters, and tracks leave.",
-		tags: ["SvelteKit", "Drizzle", "PostgreSQL", "HR"],
+			"A payroll platform in development for Sierra Leone. Monthly salary records, payroll review, payslips, and historical corrections. Records payroll without moving money or submitting statutory filings.",
+		tags: ["Coming soon", "SvelteKit", "PostgreSQL", "Payroll"],
 		category: "Products",
 		type: "Platform",
 		icon: "icon-[lucide--scroll-text]",
 		color: "stone-blue",
-		show: false,
+		show: true,
 		featured: false,
 		opensource: false,
 	},
@@ -119,6 +132,42 @@ export const projects: Project[] = [
 		icon: "icon-[lucide--flag]",
 		color: "clay",
 		featured: true,
+		opensource: true,
+	},
+	{
+		title: "ziphjs",
+		description:
+			"Server-side JavaScript and TypeScript SDK for Ziph. Send WhatsApp and SMS messages with explicit idempotency keys. Includes incoming webhook verification and types, with no runtime dependencies.",
+		tags: ["JavaScript", "TypeScript", "Messaging"],
+		category: "Tools & Libraries",
+		type: "SDK",
+		link: "https://github.com/spikenardco/ziphjs",
+		icon: "icon-[lucide--box]",
+		color: "ember",
+		opensource: true,
+	},
+	{
+		title: "ziph-go",
+		description:
+			"Go SDK for Ziph with context-aware sends, typed API errors, webhook verification, and media downloads. Uses only the standard library and leaves retry decisions to your application.",
+		tags: ["Go", "WhatsApp", "SMS"],
+		category: "Tools & Libraries",
+		type: "SDK",
+		link: "https://github.com/spikenardco/ziph-go",
+		icon: "icon-[lucide--box]",
+		color: "stone-blue",
+		opensource: true,
+	},
+	{
+		title: "monime-go",
+		description:
+			"Unofficial Go SDK for Monime payments. Direct client methods, explicit idempotency keys, bounded retries, and typed errors. Uses only the standard library.",
+		tags: ["Go", "Payments", "Monime"],
+		category: "Tools & Libraries",
+		type: "SDK",
+		link: "https://github.com/spikenardco/monime-go",
+		icon: "icon-[lucide--box]",
+		color: "sage",
 		opensource: true,
 	},
 	{
