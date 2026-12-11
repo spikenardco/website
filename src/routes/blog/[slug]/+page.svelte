@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { resolve } from "$app/paths";
 	import { format_date } from "#lib/posts.js";
+	import { resolve } from "$app/paths";
 	import type { PageProps } from "./$types";
 
 	let { data }: PageProps = $props();

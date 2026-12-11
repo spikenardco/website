@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { resolve } from "$app/paths";
 	import ProjectCard from "#lib/components/ProjectCard.svelte";
 	import { projects } from "#lib/projects.js";
+	import { resolve } from "$app/paths";
 	import TopographicLines from "./TopographicLines.svelte";
 
 	const featured = projects.filter((p) => p.featured && p.show !== false);

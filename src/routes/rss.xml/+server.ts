@@ -28,5 +28,7 @@ ${posts
   </channel>
 </rss>`;
 
-	return new Response(xml, { headers: { "Content-Type": "application/rss+xml" } });
+	return new Response(xml, {
+		headers: { "Content-Type": "application/rss+xml" },
+	});
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { resolve } from "$app/paths";
 	import { projects } from "#lib/projects.js";
+	import { resolve } from "$app/paths";
 
 	const oss_projects = projects.filter(
 		(p) => p.opensource && p.featured && p.show !== false,

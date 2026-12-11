@@ -1,7 +1,7 @@
 <script lang="ts">
+	import ErrorPage from "#lib/components/ErrorPage.svelte";
 	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
-	import ErrorPage from "#lib/components/ErrorPage.svelte";
 </script>
 
 <svelte:head>
