@@ -10,7 +10,7 @@ const modules = import.meta.glob<{
 
 export const guides: Guide[] = Object.entries(modules)
 	.map(([path, mod]) => ({
-		slug: path.split("/").pop()?.replace(".md", ""),
+		slug: path.slice(path.lastIndexOf("/") + 1, -3),
 		title: mod.metadata.title,
 		description: mod.metadata.description,
 	}))

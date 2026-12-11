@@ -33,7 +33,7 @@ export default defineConfig({
 					highlight: {
 						highlighter: async (code, lang = 'text') => {
 							const html = escapeSvelte(
-								highlighter.codeToHtml(code, { lang, theme: 'catppuccin-mocha' })
+								highlighter.codeToHtml(code, { lang: lang ?? 'text', theme: 'catppuccin-mocha' })
 							);
 							return `{@html \`${html}\` }`;
 						}

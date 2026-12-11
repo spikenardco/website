@@ -34,7 +34,7 @@ const raw_files = import.meta.glob<string>("/src/posts/*.md", {
 
 export const posts: PostMeta[] = Object.entries(modules)
 	.map(([path, module]) => ({
-		slug: path.split("/").pop()?.replace(".md", ""),
+		slug: path.slice(path.lastIndexOf("/") + 1, -3),
 		...module.metadata,
 		reading_time: calculate_reading_time(raw_files[path] ?? ""),
 	}))
